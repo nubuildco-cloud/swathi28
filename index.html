@@ -127,6 +127,27 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .tk.used .stamp{display:block}
 
 /* intro */
+#lock{position:fixed;inset:0;z-index:70;display:grid;place-items:center;text-align:center;padding:20px;color:#f4efe6;background:radial-gradient(circle at 50% 30%,#24505a,#0d1a20 70%)}
+#lock[hidden]{display:none}
+#lock .lk{max-width:460px}
+#lock .lk1{font:600 13px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f3cf7a;margin:0 0 10px}
+#lock h2{font:400 clamp(34px,8vw,48px)/1 "Instrument Serif",serif;margin:0 0 10px}
+#lock .lk2{font:600 24px/1.25 Caveat,cursive;color:#d8ecef;margin:0 0 22px}
+#lock .tiles,#lock .slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
+#lock .tiles button,#lock .slots span{width:44px;height:52px;border-radius:10px;font:400 30px/52px "Instrument Serif",serif;text-transform:uppercase}
+#lock .tiles button{border:0;background:#fffcf6;color:#1d2a33;box-shadow:0 6px 0 #c9b9a5;cursor:pointer;transition:transform .15s,opacity .2s}
+#lock .tiles button:active{transform:translateY(3px)}
+#lock .tiles button.used{opacity:.15;pointer-events:none}
+#lock .slots span{border:2px dashed #f3cf7a88;color:#f3cf7a}
+#lock .slots span.f{border-style:solid;background:#f3cf7a22}
+#lock.win .slots span{background:#f3cf7a;color:#1d2a33;border-color:#f3cf7a;animation:pop .4s ease}
+#lock.shake .slots{animation:shk .4s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#lock .lkmsg{font:600 24px Caveat,cursive;color:#f3cf7a;min-height:30px;margin:4px 0 10px}
+#lock .lkb{display:flex;gap:10px;justify-content:center}
+#lock .lkb button{font:600 14px "Instrument Sans",sans-serif;background:transparent;color:#f4efe6;border:1.5px solid #f4efe666;border-radius:999px;padding:8px 18px;cursor:pointer}
+#lock .lk3{font:500 14px "Instrument Sans",sans-serif;color:#b8d8d3;margin:22px 0 0}
+#lock.gone{opacity:0;transition:opacity .8s;pointer-events:none}
+@media(max-width:400px){#lock .tiles button,#lock .slots span{width:38px;height:46px;font-size:26px;line-height:46px}}
 #intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;color:#f4efe6;background:linear-gradient(#0d1a20,#1d3b45 60%,#3d6168);transition:opacity 1s}
 #intro.done{opacity:0;pointer-events:none}
 #intro .isun{position:absolute;left:50%;bottom:22%;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:radial-gradient(#f3cf7a 55%,#f3cf7a00 70%);transform:translateY(calc(140px - var(--p,0)*220px));opacity:calc(.25 + var(--p,0)*.75)}
@@ -158,6 +179,20 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .cake svg{width:min(100%,560px);height:auto;display:block;margin:0 auto}
 .cake .fl{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
 .cake .fl.out{opacity:0;pointer-events:none;transition:opacity .3s}
+.cake svg{touch-action:none;cursor:crosshair}
+.cake .flg{transform-box:fill-box;transform-origin:50% 100%;transition:transform .12s}
+#cakeSvg{--lean:0deg}#cakeSvg .flg{transform:skewX(var(--lean))}
+.cake .glow{opacity:.55;transition:opacity .4s}.cake .glow.out{opacity:0}
+.cake .smoke{transform-box:fill-box;transform-origin:50% 100%;fill:none;stroke:#9aa5a8;stroke-width:3;stroke-linecap:round;opacity:0}
+.cake .smoke.go{animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-44px) scale(1.4)}}
+.cake .ccount{font:600 15px "Instrument Sans",sans-serif;color:var(--muted);margin:0 0 6px;letter-spacing:.04em}
+.cake .cbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cake .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.cake .btn.on{background:#c0563a}
+.cake .micnote{font:600 14px "Instrument Sans",sans-serif;color:var(--muted);min-height:20px;margin:10px 0 0}
+.cake.alldone svg{filter:drop-shadow(0 0 30px #f3cf7a88)}
+#cakeMsg.big{font-size:44px}
 @keyframes flick{from{transform:scaleY(1) rotate(-3deg)}to{transform:scaleY(1.12) rotate(3deg)}}
 #cakeMsg{font:700 32px/1.2 Caveat,cursive;color:var(--red);min-height:42px;margin:14px 0}
 .cake .btn{background:var(--ink);color:var(--paper)}
@@ -640,6 +675,18 @@ img{max-width:100%}
 </style>
 </head>
 <body>
+<div id="lock" role="dialog" aria-label="A word puzzle to open your gift" hidden>
+  <div class="lk">
+    <p class="lk1">Before 11:50 PM, this gift is locked.</p>
+    <h2>Unscramble it to get in</h2>
+    <p class="lk2">The name you were called for years. Crazy ______.</p>
+    <div class="tiles" id="ltiles"></div>
+    <div class="slots" id="lslots"></div>
+    <p class="lkmsg" id="lkmsg" aria-live="polite"></p>
+    <div class="lkb"><button id="lhint" type="button">Hint</button><button id="lclear" type="button">Clear</button></div>
+    <p class="lk3">Or wait. It opens by itself at <b>11:50 PM</b> <span id="lcd"></span></p>
+  </div>
+</div>
 <div id="intro" role="dialog" aria-label="Opening">
   <span class="isun"></span><span class="ihill"></span>
   <div class="ib">
@@ -708,7 +755,7 @@ img{max-width:100%}
       <p>Babe,</p>
       <div class="gap"></div>
       <p>28. You took a break from EY to give CA everything. Not many people would have the guts to do that.</p>
-      <p>You were first in class all through school. You have never given up on anything you started. So CA will get done. After that, law or anything else, you will be brilliant at it.</p>
+      <p>You were first in class all through school. You have never given up on anything you started. So whatever you take on next, you will be brilliant at it.</p>
       <p>This year, please take care of yourself. Eat well, work out, sleep on time and go easy on yourself.</p>
       <p>You took a good 10 years and you still say I am in the testing phase. You are still evaluating me to see if I am a match for you. That is fair. Your standards are higher and you deserve the best.</p>
       <p>Thank you for making me someone I am proud of. Thank you for never giving up on us. Outside you can be as rude to me as you want, but I know you are the reason we are still together after all these years.</p>
@@ -832,7 +879,7 @@ img{max-width:100%}
     <span class="stk stk-car" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><path class="f car" d="M18,78 L22,62 C24,56 30,54 36,54 L46,42 C48,40 52,38 56,38 L76,38 C82,38 86,42 90,48 L96,56 C102,58 104,62 104,68 L104,78 Z"/><path class="f win" d="M50,44 L56,42 L74,42 C78,42 82,46 84,52 L84,56 L44,56 Z"/><circle class="f face" cx="66" cy="48" r="6"/><path d="M60,46 C58,40 64,38 66,40 C68,37 74,39 72,45 M60,46 C59,50 61,52 62,53"/><circle class="f tyre" cx="38" cy="80" r="10"/><circle class="f tyre" cx="86" cy="80" r="10"/><path class="f ht" d="M16,50 c-3,-4 -9,-1 -5,3 l5,4 l5,-4 c4,-4 -2,-7 -5,-3Z"/></g></svg></span>
     <div class="jhead"><p class="lede">From 2014 to 28, and what comes next. Swipe along the road.</p><div class="nav"><button id="rprev" aria-label="Previous stop">&#8592;</button><button id="rnext" aria-label="Next stop">&#8594;</button></div></div>
     <div class="road" id="road" tabindex="0"></div>
-    <div class="scnrow"><figure class="scn scn-drive "><svg viewBox="0 0 320 160" role="img" aria-label="You, driving my car. Me, very proud."><g class="ln"><path d="M10,138 L310,138"/><path class="dash" d="M30,148 L60,148 M100,148 L130,148 M170,148 L200,148 M240,148 L270,148"/><path d="M26,96 L46,96 M18,108 L44,108 M28,120 L48,120"/><path class="f car" d="M60,128 L64,104 C66,96 74,92 84,92 L104,68 C108,64 114,62 120,62 L190,62 C200,62 208,68 214,76 L228,92 C244,94 252,102 252,114 L252,128 Z"/><path class="f win" d="M110,72 C112,70 116,68 120,68 L150,68 L150,90 L96,90 Z"/><path class="f win" d="M158,68 L188,68 C196,68 202,72 206,78 L214,90 L158,90 Z"/><circle class="f face" cx="186" cy="82" r="8"/><path d="M177,80 C174,68 184,68 187,74 C192,68 199,75 195,84 M177,80 C174,86 178,90 179,92"/><path d="M183,82 l0,.5 M189,82 l0,.5 M183,86 C185,88 187,88 189,86"/><path class="f dress" d="M185,90 C180,95.6 175,101.2 172,104 L200,104 C197,101.2 192,95.6 187,90 Z"/><circle class="f wheel" cx="200" cy="96" r="8"/><path d="M194,98 L200,96"/><circle class="f face" cx="128" cy="82" r="8"/><path d="M120,79 C118,68 130,68 131,75 C134,69 139,74 135,79"/><path d="M121,82 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M129,82 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M127,82 l2,0 M125,87 C127,89 129,89 131,87"/><path d="M118,92 L116,84 M116,84 l-2,-4"/><circle class="f tyre" cx="100" cy="130" r="14"/><circle class="f tyre" cx="214" cy="130" r="14"/><circle class="f hub" cx="100" cy="130" r="5"/><circle class="f hub" cx="214" cy="130" r="5"/><path class="f ht" transform="translate(150,34) scale(1.1)" d="M0,6 c-5,-8 -16,-1 -8,6 l8,7 l8,-7 c8,-7 -3,-14 -8,-6Z"/><path class="sp" d="M178,40 l0,8 M174,44 l8,0 M118,40 l0,6 M115,43 l6,0"/></g></svg><figcaption>You, driving my car. Me, very proud.</figcaption></figure><figure class="scn scn-tirupati "><svg viewBox="0 0 320 160" role="img" aria-label="Our first trip. Tirupati, by car."><g class="ln"><circle class="f sun" cx="64" cy="44" r="16"/><path class="f hill" d="M10,120 C60,96 110,70 170,56 C220,66 270,88 310,112 L310,150 L10,150 Z"/><path class="f gop" d="M150,58 L190,58 L186,46 L154,46 Z M156,46 L184,46 L180,34 L160,34 Z M162,34 L178,34 L174,24 L166,24 Z"/><path d="M170,24 L170,16 M166,16 l8,0"/><circle class="f gold" cx="170" cy="13" r="3"/><path class="rd" d="M30,150 C80,140 120,128 150,112 C180,96 150,84 160,64"/><g transform="translate(92,118) rotate(-14)"><path class="f car" d="M0,12 L2,4 C3,1 6,0 9,0 L14,-6 L30,-6 L36,0 C40,0 42,3 42,6 L42,12 Z"/><circle class="f tyre" cx="10" cy="13" r="4"/><circle class="f tyre" cx="33" cy="13" r="4"/></g><path class="f ht" transform="translate(122,100) scale(0.6)" d="M0,6 c-5,-8 -16,-1 -8,6 l8,7 l8,-7 c8,-7 -3,-14 -8,-6Z"/><path d="M232,50 c3,-3 6,-3 8,0 c2,-3 5,-3 8,0"/></g></svg><figcaption>Our first trip. Tirupati, by car.</figcaption></figure></div>
+    <div class="scnrow"><figure class="scn scn-drive "><svg viewBox="0 0 320 160" role="img" aria-label="You, driving our car. Me, very proud."><g class="ln"><path d="M10,138 L310,138"/><path class="dash" d="M30,148 L60,148 M100,148 L130,148 M170,148 L200,148 M240,148 L270,148"/><path d="M26,96 L46,96 M18,108 L44,108 M28,120 L48,120"/><path class="f car" d="M60,128 L64,104 C66,96 74,92 84,92 L104,68 C108,64 114,62 120,62 L190,62 C200,62 208,68 214,76 L228,92 C244,94 252,102 252,114 L252,128 Z"/><path class="f win" d="M110,72 C112,70 116,68 120,68 L150,68 L150,90 L96,90 Z"/><path class="f win" d="M158,68 L188,68 C196,68 202,72 206,78 L214,90 L158,90 Z"/><circle class="f face" cx="186" cy="82" r="8"/><path d="M177,80 C174,68 184,68 187,74 C192,68 199,75 195,84 M177,80 C174,86 178,90 179,92"/><path d="M183,82 l0,.5 M189,82 l0,.5 M183,86 C185,88 187,88 189,86"/><path class="f dress" d="M185,90 C180,95.6 175,101.2 172,104 L200,104 C197,101.2 192,95.6 187,90 Z"/><circle class="f wheel" cx="200" cy="96" r="8"/><path d="M194,98 L200,96"/><circle class="f face" cx="128" cy="82" r="8"/><path d="M120,79 C118,68 130,68 131,75 C134,69 139,74 135,79"/><path d="M121,82 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M129,82 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M127,82 l2,0 M125,87 C127,89 129,89 131,87"/><path d="M118,92 L116,84 M116,84 l-2,-4"/><circle class="f tyre" cx="100" cy="130" r="14"/><circle class="f tyre" cx="214" cy="130" r="14"/><circle class="f hub" cx="100" cy="130" r="5"/><circle class="f hub" cx="214" cy="130" r="5"/><path class="f ht" transform="translate(150,34) scale(1.1)" d="M0,6 c-5,-8 -16,-1 -8,6 l8,7 l8,-7 c8,-7 -3,-14 -8,-6Z"/><path class="sp" d="M178,40 l0,8 M174,44 l8,0 M118,40 l0,6 M115,43 l6,0"/></g></svg><figcaption>You, driving our car. Me, very proud.</figcaption></figure><figure class="scn scn-tirupati "><svg viewBox="0 0 320 160" role="img" aria-label="Our first trip. Tirupati, by car."><g class="ln"><circle class="f sun" cx="64" cy="44" r="16"/><path class="f hill" d="M10,120 C60,96 110,70 170,56 C220,66 270,88 310,112 L310,150 L10,150 Z"/><path class="f gop" d="M150,58 L190,58 L186,46 L154,46 Z M156,46 L184,46 L180,34 L160,34 Z M162,34 L178,34 L174,24 L166,24 Z"/><path d="M170,24 L170,16 M166,16 l8,0"/><circle class="f gold" cx="170" cy="13" r="3"/><path class="rd" d="M30,150 C80,140 120,128 150,112 C180,96 150,84 160,64"/><g transform="translate(92,118) rotate(-14)"><path class="f car" d="M0,12 L2,4 C3,1 6,0 9,0 L14,-6 L30,-6 L36,0 C40,0 42,3 42,6 L42,12 Z"/><circle class="f tyre" cx="10" cy="13" r="4"/><circle class="f tyre" cx="33" cy="13" r="4"/></g><path class="f ht" transform="translate(122,100) scale(0.6)" d="M0,6 c-5,-8 -16,-1 -8,6 l8,7 l8,-7 c8,-7 -3,-14 -8,-6Z"/><path d="M232,50 c3,-3 6,-3 8,0 c2,-3 5,-3 8,0"/></g></svg><figcaption>Our first trip. Tirupati, by car.</figcaption></figure></div>
   </div>
 </section>
 
@@ -898,10 +945,12 @@ img{max-width:100%}
 <section class="band cake">
   <div class="wrap">
     <h2>Make a wish</h2>
-    <p class="lede">Tap the candles one by one or all at once. Do not tell me the wish.</p>
+    <p class="lede">Close your eyes and make a wish first. Then blow into your phone, or swipe across the flames. Do not tell me the wish.</p>
+    <p class="ccount" id="ccount" aria-live="polite">28 candles lit</p>
     <svg id="cakeSvg" viewBox="0 0 560 360" role="img" aria-label="Birthday cake with candles"></svg>
     <p id="cakeMsg" aria-live="polite"></p>
-    <button class="btn" id="blow">Blow them all out</button>
+    <div class="cbtns"><button class="btn" id="mic" type="button">Blow into your phone</button><button class="btn ghost" id="blow" type="button">Blow them all out</button><button class="btn ghost" id="relight" type="button" hidden>Light them again</button></div>
+    <p class="micnote" id="micnote"></p>
   </div>
 </section>
 
@@ -980,6 +1029,33 @@ img{max-width:100%}
   }
   if(!document.getElementById('intro'))heroGo();
 
+
+  // word lock: before 11:50 PM IST on 14 Dec 2026 she solves a word; after that it opens by itself
+  (()=>{const lock=document.getElementById('lock'), UNLOCK=Date.parse('2026-12-14T18:20:00Z'), WORD='CUPCAKE';
+    let solved=false;try{solved=localStorage.getItem('sw28lock')==='1'}catch(e){}
+    if(solved||Date.now()>=UNLOCK)return;
+    lock.hidden=false;
+    const tiles=document.getElementById('ltiles'), slots=document.getElementById('lslots'), msgL=document.getElementById('lkmsg'), cd=document.getElementById('lcd');
+    let letters=WORD.split('');do{letters.sort(()=>Math.random()-.5)}while(letters.join('')===WORD);
+    tiles.innerHTML=letters.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join('');
+    slots.innerHTML=WORD.split('').map(()=>'<span></span>').join('');
+    let typed=[];
+    const draw=()=>{[...slots.children].forEach((sp,i)=>{sp.textContent=typed[i]?typed[i].c:'';sp.classList.toggle('f',!!typed[i])})};
+    const open=()=>{clearInterval(tm);lock.classList.add('gone');setTimeout(()=>lock.remove(),800)};
+    const check=()=>{if(typed.length<WORD.length)return;
+      if(typed.map(t=>t.c).join('')===WORD){lock.classList.add('win');msgL.textContent='Crazy Cupcake. Come in.';try{localStorage.setItem('sw28lock','1')}catch(e){}setTimeout(open,1300)}
+      else{lock.classList.add('shake');msgL.textContent='Not quite. Try again.';setTimeout(()=>{lock.classList.remove('shake');typed=[];tiles.querySelectorAll('button').forEach(b=>b.classList.remove('used'));draw()},600)}};
+    tiles.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('used'))return;b.classList.add('used');typed.push({c:b.textContent,b});msgL.textContent='';draw();check()});
+    slots.addEventListener('click',()=>{const t=typed.pop();if(t){t.b.classList.remove('used');draw()}});
+    document.getElementById('lclear').onclick=()=>{typed=[];tiles.querySelectorAll('button').forEach(b=>b.classList.remove('used'));msgL.textContent='';draw()};
+    let hints=0;document.getElementById('lhint').onclick=()=>{hints++;msgL.textContent=hints===1?'It starts with C.':hints===2?'It is something sweet, with frosting.':'C U P C _ _ _'};
+    document.addEventListener('keydown',e=>{if(lock.hidden||!lock.isConnected)return;const k=e.key.toUpperCase();if(e.key==='Backspace'){const t=typed.pop();if(t){t.b.classList.remove('used');draw()}return}
+      const b=[...tiles.querySelectorAll('button:not(.used)')].find(x=>x.textContent===k);if(b)b.click()});
+    const tick=()=>{const ms=UNLOCK-Date.now();if(ms<=0){msgL.textContent='It is time. Opening.';setTimeout(open,900);clearInterval(tm);return}
+      const m=Math.floor(ms/60000),sec=Math.floor(ms/1000)%60;cd.textContent=`(in ${m}:${String(sec).padStart(2,'0')})`};
+    const tm=setInterval(tick,1000);tick();draw();
+  })();
+
   // intro: press and hold to raise the sun
   const intro=document.getElementById('intro'), hold=document.getElementById('hold');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -998,7 +1074,7 @@ img{max-width:100%}
 
 
   // hero affirmations
-  const affs=["First in class, all through school.","You have never given up on anything you started.","CA gets finished. Then law, or anything you choose.","You make everyone around you happy.","You learned to drive and you drive my car really well.","You left a job to give CA everything. That is brave.","The most loved person in my world.","There is nothing you cannot do."];
+  const affs=["First in class, all through school.","You have never given up on anything you started.","Whatever you choose next, you will get there.","You make everyone around you happy.","You learned to drive and you drive our car really well.","You are braver than you think.","The most loved person in my world.","There is nothing you cannot do."];
   const affEl=document.getElementById('aff'); let ai=0;
   setInterval(()=>{if(!document.body.classList.contains('go'))return;affEl.classList.add('out');setTimeout(()=>{ai=(ai+1)%affs.length;affEl.textContent=affs[ai];affEl.classList.remove('out')},450)},3400);
 
@@ -1103,9 +1179,8 @@ img{max-width:100%}
     {date:"Dec 2023",title:"Your 25th. The booklet.",cap:"",photo:"",todo:""},
     {date:"Dec 2024",title:"Your 26th. A whole magazine, Vol 2.",cap:"26 years of you",photo:"photos/mag26.jpg",todo:""},
     {date:"Dec 2025",title:"Your 27th. I could not do much. This page is to make up for it.",cap:"",photo:"",todo:""},
-    {date:"This year",title:"You learned to drive. And you drive my car really well.",cap:"",photo:"",todo:""},
-    {date:"Nov 2026",title:"CA exams, written.",cap:"",photo:"",todo:""},
-    {date:"10 Dec 2026",title:"A break from EY, to give CA everything.",cap:"Badge handed in",photo:"photos/ey-badge.jpg",todo:""},
+    {date:"This year",title:"You learned to drive. And you drive our car really well.",cap:"",photo:"",todo:""},
+    {date:"10 Dec 2026",title:"A break from EY. A brave call.",cap:"Badge handed in",photo:"photos/ey-badge.jpg",todo:""},
     {date:"15 Dec 2026",title:"28.",cap:"Birthday girl",photo:"photos/her-street.jpg",todo:""},
     {date:"Next",title:"Back in Hyderabad. Sunrise ride, then dinner.",cap:"",photo:"",todo:"",next:true}
   ];
@@ -1178,7 +1253,7 @@ img{max-width:100%}
   "Vithu. My name for you, and your vada pav.",
   "You were first in class all through school.",
   "You never give up on what you start.",
-  "You took a break from EY to finish CA.",
+  "You are braver than you think.",
   "You only wish good for everyone.",
   "You make people happy.",
   "With me and your parents, you are just yourself.",
@@ -1194,7 +1269,7 @@ img{max-width:100%}
   "You still say I am in the testing phase, after 10 years.",
   "Our first trip together, to Tirupati by car.",
   "You in a saree.",
-  "You learned to drive and you drive my car so well.",
+  "You learned to drive and you drive our car so well.",
   "You never gave up on us.",
   "You make me someone I am proud of.",
   "We are both spiritual."
@@ -1206,8 +1281,8 @@ img{max-width:100%}
 
   // wishes
   const wishes=[
-    "CA results the way you worked for them.",
-    "Whatever comes after CA, law or anything else, because you want it.",
+    "Everything you worked for this year, coming back to you.",
+    "Whatever comes next, because you want it.",
     "Lots of sunrise rides.",
     "Weekends that stay weekends.",
     "Non-veg on Wednesdays and Sundays. Tuesdays too, if you decide.",
@@ -1332,29 +1407,65 @@ img{max-width:100%}
   jshuffle();
 
   // cake
-  const cs=document.getElementById('cakeSvg'), n=AGE;
+  const cs=document.getElementById('cakeSvg'), n=AGE, cakeSec=cs.closest('.cake');
   let candles='';
   for(let i=0;i<n;i++){
     const row=i<Math.ceil(n/2)?0:1, k=row?i-Math.ceil(n/2):i, cnt=row?n-Math.ceil(n/2):Math.ceil(n/2);
     const x=row?120+k*(320/(cnt-1||1)):100+k*(360/(cnt-1||1)), y=row?150:118;
     const col=['#f2b48c','#d0603f','#f3cf7a','#fffcf6'][i%4];
-    candles+=`<rect x="${x-4}" y="${y}" width="8" height="40" rx="2" fill="${col}" stroke="#1d2a3333"/><path class="fl" data-i="${i}" d="M${x},${y-24} C${x+9},${y-12} ${x+7},${y-2} ${x},${y-2} C${x-7},${y-2} ${x-9},${y-12} ${x},${y-24}Z" fill="#ffb21a"/>`;
+    candles+=`<rect x="${x-4}" y="${y}" width="8" height="40" rx="2" fill="${col}" stroke="#1d2a3333"/><circle class="glow" data-i="${i}" cx="${x}" cy="${y-12}" r="16" fill="url(#cglow)"/><path class="smoke" data-i="${i}" d="M${x},${y-6} c-6,-8 6,-14 0,-22 c-6,-8 6,-12 0,-20"/><g class="flg"><path class="fl" data-i="${i}" d="M${x},${y-24} C${x+9},${y-12} ${x+7},${y-2} ${x},${y-2} C${x-7},${y-2} ${x-9},${y-12} ${x},${y-24}Z" fill="#ffb21a"/><path class="fl in" data-i="${i}" d="M${x},${y-15} C${x+4},${y-9} ${x+3},${y-4} ${x},${y-4} C${x-3},${y-4} ${x-4},${y-9} ${x},${y-15}Z" fill="#fff3c4" style="pointer-events:none"/></g>`;
   }
-  cs.innerHTML=`<ellipse cx="280" cy="332" rx="250" ry="20" fill="#1d2a3322"/>
+  cs.innerHTML=`<defs><radialGradient id="cglow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs><ellipse cx="280" cy="332" rx="250" ry="20" fill="#1d2a3322"/>
     <rect x="70" y="190" width="420" height="130" rx="18" fill="#f3dcc8"/>
     <rect x="70" y="190" width="420" height="34" rx="16" fill="#fffcf6"/>
     <path d="M70,224 q20,22 40,0 q20,22 40,0 q20,22 40,0 q20,22 40,0 q20,22 40,0 q20,22 40,0 q20,22 40,0 q20,22 40,0 q20,22 40,0 q20,22 40,0 q20,22 40,0" fill="#fffcf6"/>
     <rect x="70" y="270" width="420" height="10" fill="#d0603f" opacity=".8"/>
     <text x="280" y="306" text-anchor="middle" font-family="Caveat,cursive" font-size="30" font-weight="700" fill="#15474b">Swathi</text>
     ${candles}`;
-  const msg=document.getElementById('cakeMsg');
-  const check=()=>{if(!cs.querySelector('.fl:not(.out)')){msg.textContent="Wish made. Keep it to yourself.";confetti()}};
-  cs.addEventListener('click',e=>{const f=e.target.closest('.fl');if(f){f.classList.add('out');check()}});
-  document.getElementById('blow').onclick=()=>{cs.querySelectorAll('.fl').forEach((f,i)=>setTimeout(()=>{f.classList.add('out');if(i===n-1)check()},i*40))};
+  const msg=document.getElementById('cakeMsg'), cnt=document.getElementById('ccount'), relight=document.getElementById('relight'), blowBtn=document.getElementById('blow'), micBtn=document.getElementById('mic'), micnote=document.getElementById('micnote');
+  const lit=()=>cs.querySelectorAll('.fl:not(.in):not(.out)');
+  const cheers={20:"Keep going.",14:"Halfway there.",7:"Almost.",1:"One more."};
+  let done=false;
+  const update=()=>{const left=lit().length;cnt.textContent=left?`${left} of ${n} candles still lit`:`All ${n} out`;
+    if(cheers[left]&&!done)msg.textContent=cheers[left];
+    if(!left&&!done){done=true;stopMic();cakeSec.classList.add('alldone');msg.classList.add('big');
+      let c=3;msg.textContent='Wish made?';
+      setTimeout(()=>{msg.textContent='Happy birthday, babe.';try{confetti()}catch(e){};setTimeout(()=>{try{confetti()}catch(e){}},700)},900);
+      relight.hidden=false;blowBtn.hidden=true;micBtn.hidden=true}};
+  const blowOut=i=>{cs.querySelectorAll(`.fl[data-i="${i}"]`).forEach(f=>f.classList.add('out'));const g=cs.querySelector(`.glow[data-i="${i}"]`);if(g)g.classList.add('out');
+    const sm=cs.querySelector(`.smoke[data-i="${i}"]`);if(sm){sm.classList.remove('go');void sm.getBBox;sm.classList.add('go')}update()};
+  const outEl=f=>{if(f&&!f.classList.contains('out'))blowOut(f.dataset.i)};
+  cs.addEventListener('click',e=>outEl(e.target.closest('.fl')));
+  let sweeping=false;
+  cs.addEventListener('pointerdown',e=>{sweeping=true;outEl(e.target.closest('.fl'))});
+  cs.addEventListener('pointermove',e=>{if(!sweeping)return;const el=document.elementFromPoint(e.clientX,e.clientY);outEl(el&&el.closest&&el.closest('.fl'))});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>cs.addEventListener(ev,()=>sweeping=false));
+  blowBtn.onclick=()=>{const l=[...lit()];l.sort(()=>Math.random()-.5).forEach((f,i)=>setTimeout(()=>outEl(f),i*70))};
+  relight.onclick=()=>{cs.querySelectorAll('.out').forEach(f=>f.classList.remove('out'));cs.querySelectorAll('.smoke').forEach(s=>s.classList.remove('go'));
+    done=false;cakeSec.classList.remove('alldone');msg.classList.remove('big');msg.textContent='';relight.hidden=true;blowBtn.hidden=false;micBtn.hidden=false;update()};
+  // microphone: blow on the phone, flames lean and go out with the breath
+  let ac=null,stream=null,raf2=0;
+  const stopMic=()=>{cancelAnimationFrame(raf2);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(ac){try{ac.close()}catch(e){}ac=null}
+    cs.style.setProperty('--lean','0deg');micBtn.classList.remove('on');micBtn.textContent='Blow into your phone'};
+  micBtn.onclick=async()=>{if(stream){stopMic();micnote.textContent='';return}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){micnote.textContent='This browser cannot hear you. Swipe across the flames instead.';return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+    catch(e){micnote.textContent='The microphone is off, so swipe across the flames instead.';return}
+    ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(stream),an=ac.createAnalyser();an.fftSize=512;src.connect(an);
+    const buf=new Uint8Array(an.fftSize);let acc=0,base=null,t0=performance.now();
+    micBtn.classList.add('on');micBtn.textContent='Listening. Blow now.';micnote.textContent='Blow gently at the bottom of your phone.';
+    const loop=()=>{an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const d=(v-128)/128;sum+=d*d}const rms=Math.sqrt(sum/buf.length);
+      if(performance.now()-t0<500){base=base==null?rms:Math.max(base,rms)}
+      const p=Math.max(0,rms-(base||0)*1.3-.02);
+      cs.style.setProperty('--lean',`${Math.min(28,p*260)}deg`);
+      if(p>.04){acc+=p;while(acc>.12){acc-=.12;const l=[...lit()];if(!l.length)break;outEl(l[Math.floor(Math.random()*l.length)])}}
+      if(stream)raf2=requestAnimationFrame(loop)};
+    loop()};
+  update();
 
   // open when (Ravi rewrites)
   const letters=[
-    ["the CA results come out","Whatever the result, you are still the girl who came first in class every year. Call me first. Then we celebrate."],
+    ["the results come out","Whatever the result, you are still the girl who came first in class every year. Call me first. Then we celebrate."],
     ["you miss me","Pick a coupon. I will do the rest."],
     ["you cannot sleep","Set an alarm for 5:30 and go see the sunrise. The beach is right there."],
     ["you doubt yourself","Read the 28 things again. You have never given up on anything you started. I have seen it since 10th."]

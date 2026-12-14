@@ -213,7 +213,6 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:34px 26px;padding:10px 6px}
 .board .polaroid{width:100%}
 #board .polaroid.more{display:none}
-#board.open .polaroid.more{display:block}
 .morebtn{font:inherit;font-size:15px;padding:10px 20px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .board .polaroid .ph{aspect-ratio:4/5;overflow:hidden}
 .board .polaroid img{aspect-ratio:auto;height:100%;width:100%;object-fit:cover}
@@ -484,6 +483,26 @@ img{max-width:100%}
 .journey .road .stop h3{font-size:clamp(22px,2.4vw,27px)}
 @media(max-width:600px){.journey .road .stop{flex-basis:78vw}.journey .nav button{width:42px;height:42px}}
 
+
+/* pencil writing on hero photo */
+.hero .arch .pencil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pencil .pl{font:600 30px Caveat,cursive;text-anchor:middle;fill:#2f3437;fill-opacity:0;stroke:#2f3437;stroke-width:.9;stroke-dasharray:900;stroke-dashoffset:900;opacity:.86}
+.pencil path.pl{fill:none;stroke-width:1.6;stroke-dasharray:180;stroke-dashoffset:180}
+.go .pencil .pl{animation:pdraw 2.4s ease forwards,pfill .9s ease forwards}
+.go .pencil .l1{animation-delay:2.2s,3.6s}.go .pencil .l2{animation-delay:3.4s,4.8s}.go .pencil .l3{animation-delay:4.6s,6s}.go .pencil .u{animation:pdraw 1s ease 6.4s forwards}
+@keyframes pdraw{to{stroke-dashoffset:0}}
+@keyframes pfill{to{fill-opacity:.9}}
+@media(prefers-reduced-motion:reduce){.pencil .pl{stroke-dashoffset:0;fill-opacity:.9;animation:none!important}}
+/* auto scroll rows */
+.auto{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);touch-action:pan-y}
+.auto .track{display:flex;gap:26px;width:max-content;padding:16px 6px 24px;will-change:transform}
+.auto .polaroid{flex:0 0 210px;width:210px}
+.auto .polaroid .ph{aspect-ratio:4/5;overflow:hidden}.auto .polaroid img{width:100%;height:100%;object-fit:cover}
+#usRow{margin-top:26px}
+.strip.auto{scroll-snap-type:none;overflow:hidden;padding-bottom:0}
+.strip.auto .track{gap:16px;padding:0}
+.strip.auto figure{flex:0 0 min(70vw,300px)}
+@media(max-width:600px){.auto .polaroid{flex-basis:160px;width:160px}}
 /* doodle */
 .doodleband{background:#fbf0d2;color:#1d2a33}
 .doodleband .lede{color:#34474f;margin:10px 0 18px}
@@ -576,7 +595,16 @@ img{max-width:100%}
       <div class="aff" aria-live="polite"><span class="lbl">Reminder</span><p id="aff">First in class, all through school.</p></div>
     </div>
     <div class="frame">
-      <div class="arch"><img src="photos/her-x23.jpg" alt="Swathi by the water, laughing" fetchpriority="high"></div>
+      <div class="arch"><img src="photos/her-x23.jpg" alt="Swathi by the water, laughing" fetchpriority="high">
+        <svg class="pencil" viewBox="0 0 400 540" aria-label="You are the most lovable, amazing and prettiest woman.">
+          <defs><filter id="pen" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComposite in="d" in2="n" operator="in" result="g"/><feMerge><feMergeNode in="d"/><feMergeNode in="g"/></feMerge></filter></defs>
+          <g filter="url(#pen)">
+            <text class="pl l1" x="200" y="64">You are the most</text>
+            <text class="pl l2" x="200" y="96">lovable, amazing</text>
+            <text class="pl l3" x="200" y="128">and prettiest woman.</text>
+            <path class="pl u" d="M120,140 C170,146 240,134 288,142"/>
+          </g>
+        </svg></div>
       <span class="spark" style="--x:8%;--y:18%;--t:0s"></span><span class="spark" style="--x:92%;--y:44%;--t:.8s"></span><span class="spark" style="--x:14%;--y:70%;--t:1.6s"></span><span class="spark" style="--x:84%;--y:86%;--t:2.2s"></span>
       <div class="stamp28"><div><span class="age">28</span><small>today</small></div></div>
       <div class="tag"><small>Vithu</small>first in class, always</div>
@@ -720,7 +748,7 @@ img{max-width:100%}
     <h2>Us, so far</h2>
     <p class="lede">Some of my favourites.</p>
     <div class="board" id="board"></div>
-    <p style="text-align:center;margin:8px 0 0"><button class="morebtn" id="usMore">See all</button></p>
+    <div class="auto" id="usRow" aria-label="More photos of us, scrolling"><div class="track"></div></div>
     <div class="retro">
       <h3>The 1985 edition</h3>
       <p>These are edits. You were born 13 years later.</p>
@@ -744,7 +772,7 @@ img{max-width:100%}
 
 <section class="band lately">
   <div class="wrap">
-    <div class="head"><h2>You, lately</h2><div class="nav"><button id="lprev" aria-label="Previous photo">&#8592;</button><button id="lnext" aria-label="Next photo">&#8594;</button></div></div>
+    <div class="head"><h2>You, lately</h2></div>
     <div class="strip" id="strip" tabindex="0"></div>
   </div>
 </section>
@@ -995,20 +1023,28 @@ img{max-width:100%}
   const usAll=us.concat(caps.map((c,i)=>[`photos/us-x${String(i+1).padStart(2,'0')}.jpg`,c,tilts[i%8]]));
   const board=document.getElementById('board');
   board.innerHTML=usAll.map((u,i)=>pol(...u).replace('<figure class="polaroid"',`<figure class="polaroid${i>=8?' more':''}"`)).join('');
-  const usMore=document.getElementById('usMore');
-  usMore.textContent=`See all ${usAll.length}`;
-  usMore.onclick=()=>{board.classList.toggle('open');usMore.textContent=board.classList.contains('open')?'Show fewer':`See all ${usAll.length}`};
+  // auto scroll: continuous, pauses while touched, loops seamlessly
+  const autoRow=(el,html,speed)=>{const t=el.querySelector('.track');t.innerHTML=html+html;
+    let x=0,paused=0,last=0;
+    const tick=ts=>{const dt=last?Math.min(48,ts-last):16;last=ts;
+      if(!paused&&!reduce){x-=speed*dt/16;const half=t.scrollWidth/2;if(half&&-x>=half)x+=half;t.style.transform=`translateX(${x}px)`}
+      requestAnimationFrame(tick)};
+    let sx=0,sX=0,drag=false;
+    el.addEventListener('pointerdown',e=>{paused=1;drag=true;sx=e.clientX;sX=x});
+    el.addEventListener('pointermove',e=>{if(!drag)return;x=sX+(e.clientX-sx);const half=t.scrollWidth/2;if(x>0)x-=half;if(-x>=half)x+=half;t.style.transform=`translateX(${x}px)`});
+    const up=()=>{drag=false;clearTimeout(el._r);el._r=setTimeout(()=>paused=0,1500)};
+    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',()=>{if(drag)up()});
+    el.addEventListener('mouseenter',()=>paused=1);el.addEventListener('mouseleave',()=>{if(!drag)paused=0});
+    requestAnimationFrame(tick)};
+  autoRow(document.getElementById('usRow'),usAll.slice(8).map(u=>pol(...u)).join(''),.6);
   const retro=[["photos/retro-us-1.jpg","Blazers, 1985",2],["photos/retro-her-2.jpg","The pink saree",-2],["photos/retro-us-2.jpg","Very 1985",1.5],["photos/retro-her-1.jpg","Big earrings",-2.5]];
   document.getElementById('retro').innerHTML=retro.map(u=>pol(...u)).join('');
   const bd=[["photos/bday-cupcake.jpg","Crazy Cupcake. Your name for years.",-2],["photos/bday-hat-1.jpg","Party hat on",2],["photos/bday-hat-2.jpg","Caught laughing",-1.5],["photos/bday-yellow.jpg","Candle lit, phone out",2.5],["photos/bday-us-cake.jpg","Your day, our cake",-2.5],["photos/bday-glasses-1.jpg","Birthday glasses on",1.5],["photos/bday-glasses-2.jpg","No photos, please",-2]];
   document.getElementById('bdays').innerHTML=bd.map(u=>pol(...u)).join('');
   const lately=["her-curls","her-window","her-saree-1","her-glasses","her-shawl","her-saree-2","her-lights"].concat(Array.from({length:25},(_,i)=>`her-x${String(i+1).padStart(2,'0')}`));
   const strip=document.getElementById('strip');
-  strip.innerHTML=lately.map(n=>`<figure><img src="photos/${n}.jpg" alt="Swathi" loading="lazy"></figure>`).join('');
-  const lstep=d=>{const c=strip.firstElementChild;strip.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'})};
-  document.getElementById('lprev').onclick=()=>lstep(-1);
-  document.getElementById('lnext').onclick=()=>lstep(1);
-  strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')lstep(1);if(e.key==='ArrowLeft')lstep(-1)});
+  strip.classList.add('auto');strip.innerHTML='<div class="track"></div>';
+  autoRow(strip,lately.map(n=>`<figure><img src="photos/${n}.jpg" alt="Swathi" loading="lazy"></figure>`).join(''),.8);
 
   // things I love: count is one number; blanks fill up to it
   const LOVE_N=28;

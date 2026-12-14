@@ -503,6 +503,51 @@ img{max-width:100%}
 .strip.auto .track{gap:16px;padding:0}
 .strip.auto figure{flex:0 0 min(70vw,300px)}
 @media(max-width:600px){.auto .polaroid{flex-basis:160px;width:160px}}
+
+/* stickers */
+.has-stk .wrap{position:relative}
+.has-stk h2{padding-right:clamp(76px,12vw,124px)}
+.stk{position:absolute;top:-14px;right:0;width:clamp(68px,11vw,112px);height:auto;display:block;transform:rotate(var(--r,6deg)) scale(.4);opacity:0;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .4s;filter:drop-shadow(0 10px 14px #0003);z-index:2}
+.stk svg{display:block;width:100%;height:auto;overflow:visible}
+.stk.in{opacity:1;transform:rotate(var(--r,6deg)) scale(1)}
+.stk.in svg{animation:wob 4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-3px)}}
+.stk-balloons.in svg{animation:floaty 3.4s ease-in-out infinite}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.stk-car.in svg{animation:drive 2.4s ease-in-out infinite}@keyframes drive{0%,100%{transform:translateX(0)}50%{transform:translateX(5px) rotate(-1deg)}}
+.stk-sunrise{--r:-6deg}.stk-cards{--r:-8deg}.stk-envelope{--r:-5deg}.stk-waffle{--r:-7deg}
+.stk .cn.lab{font:700 15px Caveat,cursive;fill:#4f6e72;text-anchor:middle}
+.stk .cn{font-family:"Instrument Serif",serif}
+@media(prefers-reduced-motion:reduce){.stk{transition:none}.stk.in svg{animation:none}}
+.stk .bg{fill:#fffcf6;stroke:#1d2a3322;stroke-width:2}
+.stk .ln path,.ln rect,.ln circle,.ln ellipse{fill:none;stroke:#1d2a33;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stk .f.sun{fill:#f3cf7a}
+.stk .w{stroke:#4f8f95!important}
+.stk .f.b1{fill:#e98d76}
+.stk .f.b2{fill:#f3cf7a}
+.stk .f.b3{fill:#8cc3bd}
+.stk .f.bow{fill:#c0563a}
+.stk .f.car{fill:#e98d76}
+.stk .f.win{fill:#d8ecef}
+.stk .f.face{fill:#fffcf6}
+.stk .f.tyre{fill:#34474f}
+.stk .f.ht{fill:#c0563a}
+.stk .f.bun{fill:#e9b46a}
+.stk .f.chut{fill:#7fb069}
+.stk .f.patty{fill:#c98a3a}
+.stk .f.chili{fill:#7fb069}
+.stk .f.wrap{fill:#e98d76}
+.stk .f.frost{fill:#fbe3d4}
+.stk .f.cherry{fill:#c0563a}
+.stk .sp{stroke:#c0563a!important}
+.stk .f.card{fill:#fffcf6}
+.stk .cn{font:700 16px sans-serif;fill:#c0563a}
+.stk .q{fill:#4f6e72;font-size:14px}
+.stk .f.st{fill:#f3cf7a}
+.stk .f.env{fill:#fbe3d4}
+.stk .f.waf{fill:#e9b46a}
+.stk .grid path{stroke:#b8823a!important;stroke-width:2.4!important}
+.stk .f.syr{fill:#a0522d;stroke:#1d2a33}
+
 /* doodle */
 .doodleband{background:#fbf0d2;color:#1d2a33}
 .doodleband .lede{color:#34474f;margin:10px 0 18px}
@@ -614,7 +659,7 @@ img{max-width:100%}
   <span class="scroll">Scroll<i></i></span>
 </header>
 
-<section class="band letter">
+<section class="band letter has-stk">
   <div class="wrap">
     <div class="note">
       <p>Babe,</p>
@@ -637,6 +682,7 @@ img{max-width:100%}
 <section class="band doodleband">
   <div class="wrap">
     <h2>The day I asked</h2>
+    <span class="stk stk-sunrise" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><path class="f sun" d="M28,72 A32,32 0 0 1 92,72 Z"/><path d="M60,28 L60,20 M36,38 L30,32 M84,38 L90,32 M24,58 L16,56 M96,58 L104,56"/><path d="M18,74 L102,74"/><path class="w" d="M22,84 C30,80 38,88 46,84 S62,80 70,84 S86,88 98,84"/><path class="w" d="M30,95 C38,91 46,99 54,95 S70,91 78,95 S90,99 94,96"/><path d="M42,46 c3,-3 6,-3 8,0 c2,-3 5,-3 8,0"/><path d="M68,40 c2,-2 4,-2 6,0 c2,-2 4,-2 6,0"/></g></svg></span>
     <p class="lede">2014. Class 10. I was nervous, and I asked anyway.</p>
     <div class="dwrap" id="dwrap">
       <svg class="doodle" viewBox="0 0 420 270" role="img" aria-label="A doodle of Ravi on one knee, holding out a ring to Swathi">
@@ -724,9 +770,10 @@ img{max-width:100%}
   </div>
 </section>
 
-<section class="band bdy">
+<section class="band bdy has-stk">
   <div class="wrap">
     <h2>28 birthdays</h2>
+    <span class="stk stk-balloons" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><path class="f b1" d="M44,24 C30,24 26,40 32,50 C36,58 42,62 44,64 C46,62 52,58 56,50 C62,40 58,24 44,24Z"/><path class="f b2" d="M76,20 C62,20 58,36 64,46 C68,54 74,58 76,60 C78,58 84,54 88,46 C94,36 90,20 76,20Z"/><path class="f b3" d="M60,40 C50,38 46,50 50,58 C53,64 58,68 60,70 C62,68 67,64 70,58 C74,50 70,40 60,40Z"/><path d="M44,64 C46,76 54,88 58,100 M76,60 C74,74 66,88 62,100 M60,70 L60,100"/><path class="f bow" d="M60,100 l-8,-5 l0,10 Z M60,100 l8,-5 l0,10 Z"/></g></svg></span>
     <p class="lede">Every 15 December since you were born. The lit ones are the years I have loved you. Tap any year.</p>
     <p class="lede kid">You were such a playful, cheerful kid. This birthday, bring back the child in you. I am sure you will start loving yourself even more.</p>
     <div class="bstat"><div><b>28</b><span>birthdays</span></div><div><b>13</b><span>of them loving you</span></div><div><b id="bdNext">Wed</b><span>your 29th falls on a</span></div></div>
@@ -735,17 +782,19 @@ img{max-width:100%}
   </div>
 </section>
 
-<section class="band journey">
+<section class="band journey has-stk">
   <div class="wrap">
     <h2>The road so far</h2>
+    <span class="stk stk-car" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><path class="f car" d="M18,78 L22,62 C24,56 30,54 36,54 L46,42 C48,40 52,38 56,38 L76,38 C82,38 86,42 90,48 L96,56 C102,58 104,62 104,68 L104,78 Z"/><path class="f win" d="M50,44 L56,42 L74,42 C78,42 82,46 84,52 L84,56 L44,56 Z"/><circle class="f face" cx="66" cy="48" r="6"/><path d="M60,46 C58,40 64,38 66,40 C68,37 74,39 72,45 M60,46 C59,50 61,52 62,53"/><circle class="f tyre" cx="38" cy="80" r="10"/><circle class="f tyre" cx="86" cy="80" r="10"/><path class="f ht" d="M16,50 c-3,-4 -9,-1 -5,3 l5,4 l5,-4 c4,-4 -2,-7 -5,-3Z"/></g></svg></span>
     <div class="jhead"><p class="lede">From 2014 to 28, and what comes next. Swipe along the road.</p><div class="nav"><button id="rprev" aria-label="Previous stop">&#8592;</button><button id="rnext" aria-label="Next stop">&#8594;</button></div></div>
     <div class="road" id="road" tabindex="0"></div>
   </div>
 </section>
 
-<section class="band us">
+<section class="band us has-stk">
   <div class="wrap">
     <h2>Us, so far</h2>
+    <span class="stk stk-vadapav" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><path class="f bun" d="M24,58 C24,30 96,30 96,58 Z"/><path d="M40,40 l2,-1 M58,36 l2,0 M76,40 l2,1 M50,46 l2,0 M68,46 l2,0"/><path class="f chut" d="M22,60 C30,66 36,58 44,64 S58,58 66,64 S82,58 98,62 L98,58 L22,58 Z"/><ellipse class="f patty" cx="60" cy="69" rx="32" ry="6"/><path class="f bun" d="M24,76 C28,92 92,92 96,76 Z"/><path class="f chili" d="M96,46 C104,40 110,46 106,54 C104,58 100,58 98,56 Z"/><text class="cn lab" x="60" y="104">vada pav</text></g></svg></span>
     <p class="lede">Some of my favourites.</p>
     <div class="board" id="board"></div>
     <div class="auto" id="usRow" aria-label="More photos of us, scrolling"><div class="track"></div></div>
@@ -757,9 +806,10 @@ img{max-width:100%}
   </div>
 </section>
 
-<section class="band us bdays">
+<section class="band us bdays has-stk">
   <div class="wrap">
     <h2>Birthdays, so far</h2>
+    <span class="stk stk-cupcake" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><path class="f wrap" d="M32,66 L88,66 L80,102 L40,102 Z"/><path d="M44,68 L48,100 M58,68 L59,100 M72,68 L70,100"/><path class="f frost" d="M26,68 C18,58 30,46 40,50 C42,36 66,34 70,48 C82,42 96,56 88,68 Z"/><path class="f cherry" d="M60,40 a6,6 0 1,0 0.1,0"/><path d="M60,34 C62,28 66,26 70,26"/><path class="sp" d="M40,58 l4,-2 M52,56 l3,2 M74,56 l4,1 M80,62 l2,-3 M34,62 l3,1"/></g></svg></span>
     <p class="lede">Party hats, cakes and that smile, every year.</p>
     <div class="board" id="bdays"></div>
     <div class="bnote">
@@ -777,17 +827,19 @@ img{max-width:100%}
   </div>
 </section>
 
-<section class="band love">
+<section class="band love has-stk">
   <div class="wrap">
     <h2 id="loveH"></h2>
+    <span class="stk stk-cards" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><g transform="rotate(-18 60 96)"><rect class="f card" x="38" y="26" width="40" height="58" rx="6"/></g><g transform="rotate(0 60 96)"><rect class="f card" x="40" y="24" width="40" height="58" rx="6"/></g><g transform="rotate(18 60 96)"><rect class="f card" x="42" y="22" width="40" height="58" rx="6"/><text class="cn" x="49" y="40">7</text><path class="f ht" d="M62,58 c-5,-7 -15,-1 -8,6 l8,7 l8,-7 c7,-7 -3,-13 -8,-6Z"/></g><text class="cn q" x="20" y="102">13?</text></g></svg></span>
     <p class="lede">A few of my favourite photos of you.</p>
     <ol id="love"></ol>
   </div>
 </section>
 
-<section class="band deck">
+<section class="band deck has-stk">
   <div class="wrap">
     <h2>28 wishes for your 28</h2>
+    <span class="stk stk-star" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><path class="f st" d="M72,22 L78,38 L95,39 L82,50 L86,67 L72,58 L58,67 L62,50 L49,39 L66,38 Z"/><path d="M52,62 C40,74 30,86 18,96 M58,72 C48,82 40,90 32,98 M46,56 C36,64 26,72 16,80"/><path class="sp" d="M96,82 l0,8 M92,86 l8,0 M30,34 l0,6 M27,37 l6,0"/></g></svg></span>
     <p class="lede">28 cards. Open them one by one or all at once.</p>
     <div class="wgrid" id="wgrid"></div>
     <div class="row2"><button class="btn" id="openAll">Turn them all</button><button class="btn ghost" id="closeAll">Face down again</button></div>
@@ -804,9 +856,10 @@ img{max-width:100%}
   </div>
 </section>
 
-<section class="band openwhen">
+<section class="band openwhen has-stk">
   <div class="wrap">
     <h2>Open when…</h2>
+    <span class="stk stk-envelope" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><rect class="f env" x="20" y="40" width="80" height="54" rx="6"/><path d="M20,44 L60,72 L100,44 M20,92 L48,66 M100,92 L72,66"/><path class="f ht" d="M60,30 c-6,-9 -19,-1 -10,8 l10,9 l10,-9 c9,-9 -4,-17 -10,-8Z"/></g></svg></span>
     <p class="lede">For the days after your birthday. Open one at a time.</p>
     <div class="env" id="env"></div>
   </div>
@@ -837,9 +890,10 @@ img{max-width:100%}
   </div>
 </section>
 
-<section class="band coupons">
+<section class="band coupons has-stk">
   <div class="wrap">
     <h2>Coupons to claim</h2>
+    <span class="stk stk-waffle" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><g class="ln"><clipPath id="wc"><path d="M60,100 L22,62 C8,48 18,22 40,24 C50,25 56,32 60,40 C64,32 70,25 80,24 C102,22 112,48 98,62 Z"/></clipPath><path class="f waf" d="M60,100 L22,62 C8,48 18,22 40,24 C50,25 56,32 60,40 C64,32 70,25 80,24 C102,22 112,48 98,62 Z"/><g clip-path="url(#wc)" class="grid"><path d="M10,36 L110,36 M10,48 L110,48 M10,60 L110,60 M10,72 L110,72 M10,84 L110,84 M30,10 L30,110 M44,10 L44,110 M58,10 L58,110 M72,10 L72,110 M86,10 L86,110"/></g><path class="f syr" d="M44,28 C54,26 62,34 70,30 C78,26 86,30 84,36 C82,42 76,40 76,48 C76,54 70,54 70,48 C70,42 62,44 56,40 C50,38 40,34 44,28Z"/></g></svg></span>
     <p class="lede">You can pick 3. Choose well. Tap Claim on the ones you want and send them to me on WhatsApp. Valid any day after you are back in Hyderabad.</p>
     <p class="count" id="ccount" aria-live="polite"></p>
     <div class="cgrid" id="cgrid"></div>
@@ -941,6 +995,9 @@ img{max-width:100%}
     btn.addEventListener('click',()=>{i=(i>=12)?0:i+1;btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');show()});
     show();
   })();
+  // stickers pop in
+  (()=>{const st=document.querySelectorAll('.stk');if(!('IntersectionObserver' in window)){st.forEach(x=>x.classList.add('in'));return}
+    const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.4});st.forEach(x=>o.observe(x))})();
   // confetti
   const cv=document.getElementById('fx'), cx=cv.getContext('2d');
   function confetti(){

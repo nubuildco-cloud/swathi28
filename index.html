@@ -480,6 +480,42 @@ img{max-width:100%}
 .journey .road .stop .polaroid{width:min(100%,220px);margin-top:6px}
 .journey .road .stop h3{font-size:clamp(22px,2.4vw,27px)}
 @media(max-width:600px){.journey .road .stop{flex-basis:78vw}.journey .nav button{width:42px;height:42px}}
+
+/* doodle */
+.doodleband{background:#fbf0d2;color:#1d2a33}
+.doodleband .lede{color:#34474f;margin:10px 0 18px}
+.dwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+.doodle{width:100%;height:auto;display:block;overflow:visible}
+.doodle .d{fill:none;stroke:#1d2a33;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.doodle .gr{stroke:#1d2a3366}
+.doodle .dress{fill:#e98d7600}
+.doodle .box{fill:#c0563a00}
+.doodle .ring{stroke:#c0563a}
+.doodle.on .d{animation:draw 1.6s ease forwards}
+.doodle.on .dress{animation:draw 1.6s ease forwards,fillin .6s ease 1.6s forwards}
+.doodle.on .box{animation:draw 1.6s ease forwards,fillbox .6s ease 1.6s forwards}
+@keyframes fillin{to{fill:#e98d76}}
+@keyframes fillbox{to{fill:#c0563a}}
+.doodle .spk{fill:#f3cf7a;opacity:0}
+.doodle.on .spk{animation:tw 2.4s ease-in-out 1.8s infinite}
+.doodle .dh path{fill:#e98d76;opacity:0;transform-box:fill-box;transform-origin:center}
+.doodle.on .dh path{animation:floatup 3s ease-in-out infinite}
+.doodle.on .dh path:nth-child(2){animation-delay:.8s}.doodle.on .dh path:nth-child(3){animation-delay:1.6s}
+@keyframes floatup{0%{opacity:0;transform:translateY(16px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.1)}}
+.doodle .dl{font:600 20px Caveat,cursive;fill:#4f6e72}
+#dboy,#dgirl{transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.doodle.hugging #dboy{transform:translateX(22px)}
+.doodle.hugging #dgirl{transform:translateX(-22px)}
+.hug{text-align:center}
+.hug .hl{font:600 clamp(22px,2.4vw,26px)/1.25 Caveat,cursive;margin:0 0 16px}
+#hugbtn{width:104px;height:104px;border-radius:50%;border:0;background:#c0563a;color:#fffcf6;font-size:46px;line-height:1;box-shadow:0 14px 30px -14px #a9472c;touch-action:none;-webkit-user-select:none;user-select:none;position:relative;transition:transform .2s}
+#hugbtn::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(#f3cf7a calc(var(--h,0)*360deg),transparent 0);-webkit-mask:radial-gradient(circle,transparent 57px,#000 58px);mask:radial-gradient(circle,transparent 57px,#000 58px)}
+#hugbtn.press{transform:scale(.94)}
+#hugbtn:focus-visible{outline:3px solid #1d2a33;outline-offset:6px}
+.hug .hc{font:600 15px "Instrument Sans",sans-serif;color:#34474f;margin:16px 0 0}
+.hug .hc b{font:400 30px/1 "Instrument Serif",serif;color:#c0563a;vertical-align:-4px}
+@media(max-width:720px){.dwrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.doodle .d{stroke-dashoffset:0;animation:none!important}.doodle .dress{fill:#e98d76}.doodle .box{fill:#c0563a}.doodle .dh path,.doodle .spk{animation:none!important;opacity:1}}
 </style>
 </head>
 <body>
@@ -546,10 +582,53 @@ img{max-width:100%}
       <p>You took a good 10 years and you still say I am in the testing phase. You are still evaluating me to see if I am a match for you. That is fair. Your standards are higher and you deserve the best.</p>
       <p>Thank you for making me someone I am proud of. Thank you for never giving up on us. Outside you can be as rude to me as you want, but I know you are the reason we are still together after all these years.</p>
       <p>I have loved you since 10th. I will keep loving you like this, with no dips. I cannot wait for us to grow old together and celebrate every birthday. In fact, every day.</p>
+      <p>Sorry if I have ever hurt you. I love you. You deserve the best of everything. From this birthday to the next, I will become someone you can confidently call the best.</p>
       <div class="gap"></div>
       <p>Happy birthday, Vithu.</p>
       <p>Ravi</p>
       <div class="tstamp"><small>Application status</small>Still in testing phase<span>since 2014. Reapplying with full commitment.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band doodleband">
+  <div class="wrap">
+    <h2>The day I asked</h2>
+    <p class="lede">2014. Class 10. I was nervous, and I asked anyway.</p>
+    <div class="dwrap" id="dwrap">
+      <svg class="doodle" viewBox="0 0 420 270" role="img" aria-label="A doodle of Ravi on one knee, holding out a ring to Swathi">
+        <path class="d gr" pathLength="1" d="M20,232 C120,228 300,236 400,230"/>
+        <g id="dgirl">
+          <path class="d fill dress" pathLength="1" d="M286,96 C276,120 262,150 252,180 L322,180 C312,150 298,120 288,96 Z"/>
+          <circle class="d face" pathLength="1" cx="287" cy="74" r="19"/>
+          <path class="d" pathLength="1" d="M268,70 C262,54 274,44 284,50 C290,40 306,46 304,58 C314,62 310,78 306,84 M268,70 C262,80 266,92 270,98"/>
+          <path class="d" pathLength="1" d="M281,74 l0,1 M294,74 l0,1 M282,84 C286,88 291,88 295,84"/>
+          <path class="d" pathLength="1" d="M276,124 C266,134 260,146 256,154 M298,124 C306,132 312,140 314,146"/>
+          <path class="d" pathLength="1" d="M276,180 L274,224 L264,226 M298,180 L300,224 L310,226"/>
+        </g>
+        <g id="dboy">
+          <circle class="d face" pathLength="1" cx="142" cy="112" r="20"/>
+          <path class="d" pathLength="1" d="M124,104 C120,86 136,80 146,86 C152,78 168,84 164,98"/>
+          <path class="d" pathLength="1" d="M131,112 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M146,112 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M141,112 l5,0"/>
+          <path class="d" pathLength="1" d="M126,120 C128,136 156,138 160,120"/>
+          <path class="d" pathLength="1" d="M142,132 L146,180"/>
+          <path class="d" pathLength="1" d="M146,180 L186,182 L188,226 L198,228 M146,180 L134,226 L110,228"/>
+          <path class="d" pathLength="1" d="M144,146 C164,146 188,142 212,138"/>
+          <path class="d" pathLength="1" d="M144,150 C132,160 128,170 132,178"/>
+          <rect class="d fill box" pathLength="1" x="210" y="128" width="20" height="14" rx="2"/>
+          <path class="d" pathLength="1" d="M210,128 L214,114 L234,118 L230,128"/>
+          <circle class="d ring" pathLength="1" cx="220" cy="126" r="5"/>
+          <path class="spk" d="M222,104 l2,6 l6,2 l-6,2 l-2,6 l-2,-6 l-6,-2 l6,-2 Z"/>
+        </g>
+        <g class="dh"><path d="M196,64 c-8,-12 -24,-2 -12,10 l12,10 l12,-10 c12,-12 -4,-22 -12,-10Z"/><path d="M232,36 c-5,-8 -16,-1 -8,7 l8,7 l8,-7 c8,-8 -3,-15 -8,-7Z"/><path d="M168,40 c-4,-6 -12,-1 -6,5 l6,5 l6,-5 c6,-6 -2,-11 -6,-5Z"/></g>
+        <text class="dl" x="30" y="40">Class 10, 2014</text>
+        <text class="dl" x="104" y="258">me, asking</text><text class="dl" x="262" y="258">you, deciding</text>
+      </svg>
+      <div class="hug">
+        <p class="hl">My love language is touch. Since I cannot hold you today, press and hold the heart.</p>
+        <button id="hugbtn" aria-label="Press and hold to send a hug">&#9829;</button>
+        <p class="hc" id="hugc" aria-live="polite">Hugs I owe you: <b id="hugn">0</b></p>
+      </div>
     </div>
   </div>
 </section>
@@ -784,6 +863,24 @@ img{max-width:100%}
   (()=>{const r=document.getElementById('road');const st=d=>{const c=r.querySelector('.stop');if(c)r.scrollBy({left:d*c.offsetWidth,behavior:'smooth'})};
     document.getElementById('rprev').onclick=()=>st(-1);document.getElementById('rnext').onclick=()=>st(1);
     r.addEventListener('keydown',e=>{if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)});})();
+
+
+  // doodle + hug
+  (()=>{const dd=document.querySelector('.doodle'), btn=document.getElementById('hugbtn'), hn=document.getElementById('hugn'), hc=document.getElementById('hugc');
+    if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){dd.classList.add('on');o.disconnect()}},{threshold:.3});o.observe(dd)}else dd.classList.add('on');
+    let n=0;try{n=+(localStorage.getItem('sw28hugs')||0)}catch(e){} hn.textContent=n;
+    let h=0,raf=0,down=false;
+    const set=v=>{h=Math.max(0,Math.min(1,v));btn.style.setProperty('--h',h)};
+    const done=()=>{n++;try{localStorage.setItem('sw28hugs',n)}catch(e){}hn.textContent=n;dd.classList.add('hugging');
+      hc.innerHTML=`Hug saved. Hugs I owe you: <b>${n}</b>`;
+      try{confetti()}catch(e){}
+      setTimeout(()=>dd.classList.remove('hugging'),2200);set(0);down=false};
+    const loop=()=>{set(h+(down?.022:-.05));if(h>=1){done();return}if(down||h>0)raf=requestAnimationFrame(loop)};
+    const start=e=>{e.preventDefault();down=true;btn.classList.add('press');if(reduce){done();return}cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)};
+    const stop=()=>{down=false;btn.classList.remove('press')};
+    btn.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
+    btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')start(e)});btn.addEventListener('keyup',stop);
+  })();
 
   // confetti
   const cv=document.getElementById('fx'), cx=cv.getContext('2d');

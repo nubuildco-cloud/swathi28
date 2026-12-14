@@ -1104,7 +1104,7 @@ img{max-width:100%}
   const us=[["photos/us-fort.jpg","The fort, at dusk",-2.5],["photos/us-dinner.jpg","Dinner, and that face",2],["photos/us-bulls.jpg","Matching Bulls tees",-1.5],["photos/us-festive.jpg","All dressed up",2.5]];
   const caps=["Matching smiles","Mid-sip, mid-laugh","Shopping, as usual","All in black","You, me, that beard","Dressed up for the night","The tall one and me","Road trip mode","Leaning in","Reading it together","Side by side","Night journey","The shawl and the shirt","Cartoon us","Caught you looking","That look","Bows and plaid","Tongue out","In the car","Temple steps"];
   const tilts=[-2,2,-1.5,2.5,-2.5,1.5,-1,2];
-  const usAll=us.concat(caps.map((c,i)=>[`photos/us-x${String(i+1).padStart(2,'0')}.jpg`,c,tilts[i%8]]));
+  const usAll=us.concat(caps.map((c,i)=>[`photos/us-x${String(i+1).padStart(2,'0')}.jpg`,c,tilts[i%8]])).concat([["photos/us-y01.jpg","Under the wall art",2],["photos/us-y02.jpg","Your head on my shoulder",-2],["photos/us-y03.jpg","Matching glasses",1.5],["photos/us-y04.jpg","Tongue out, again",-1.5],["photos/us-y05.jpg","Denim and black",2.5],["photos/us-y06.jpg","Late night, holding on",-2],["photos/us-y07.jpg","On the yellow sofa",1.5]]);
   const board=document.getElementById('board');
   board.innerHTML=usAll.map((u,i)=>pol(...u).replace('<figure class="polaroid"',`<figure class="polaroid${i>=8?' more':''}"`)).join('');
   // auto scroll: continuous, pauses while touched, loops seamlessly
@@ -1123,9 +1123,9 @@ img{max-width:100%}
   autoRow(document.getElementById('usRow'),usAll.slice(8).map(u=>pol(...u)).join(''),.6);
   const retro=[["photos/retro-us-1.jpg","Blazers, 1985",2],["photos/retro-her-2.jpg","The pink saree",-2],["photos/retro-us-2.jpg","Very 1985",1.5],["photos/retro-her-1.jpg","Big earrings",-2.5]];
   document.getElementById('retro').innerHTML=retro.map(u=>pol(...u)).join('');
-  const bd=[["photos/bday-cupcake.jpg","Crazy Cupcake. Your name for years.",-2],["photos/bday-hat-1.jpg","Party hat on",2],["photos/bday-hat-2.jpg","Caught laughing",-1.5],["photos/bday-yellow.jpg","Candle lit, phone out",2.5],["photos/bday-us-cake.jpg","Your day, our cake",-2.5],["photos/bday-glasses-1.jpg","Birthday glasses on",1.5],["photos/bday-glasses-2.jpg","No photos, please",-2]];
+  const bd=[["photos/bday-cupcake.jpg","Crazy Cupcake. Your name for years.",-2],["photos/bday-hat-1.jpg","Party hat on",2],["photos/bday-hat-2.jpg","Caught laughing",-1.5],["photos/bday-yellow.jpg","Candle lit, phone out",2.5],["photos/bday-us-cake.jpg","Your day, our cake",-2.5],["photos/bday-glasses-1.jpg","Birthday glasses on",1.5],["photos/bday-glasses-2.jpg","No photos, please",-2],["photos/bday-bite.jpg","First bite of cake",1.5]];
   document.getElementById('bdays').innerHTML=bd.map(u=>pol(...u)).join('');
-  const lately=["her-curls","her-window","her-saree-1","her-glasses","her-shawl","her-saree-2","her-lights"].concat(Array.from({length:25},(_,i)=>`her-x${String(i+1).padStart(2,'0')}`));
+  const lately=["her-curls","her-y01","her-window","her-saree-1","her-y03","her-glasses","her-shawl","her-y02","her-saree-2","her-lights"].concat(Array.from({length:25},(_,i)=>`her-x${String(i+1).padStart(2,'0')}`));
   const strip=document.getElementById('strip');
   strip.classList.add('auto');strip.innerHTML='<div class="track"></div>';
   autoRow(strip,lately.map(n=>`<figure><img src="photos/${n}.jpg" alt="Swathi" loading="lazy"></figure>`).join(''),.8);

@@ -503,9 +503,18 @@ img{max-width:100%}
 .doodle.on .dh path:nth-child(2){animation-delay:.8s}.doodle.on .dh path:nth-child(3){animation-delay:1.6s}
 @keyframes floatup{0%{opacity:0;transform:translateY(16px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.1)}}
 .doodle .dl{font:600 20px Caveat,cursive;fill:#4f6e72}
-#dboy,#dgirl{transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
-.doodle.hugging #dboy{transform:translateX(22px)}
-.doodle.hugging #dgirl{transform:translateX(-22px)}
+#dboy,#dgirl{transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .6s}
+#dhugg{opacity:0;transition:opacity .8s .2s}
+#dhugg .k{fill:none;stroke:#1d2a33;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#dhugg .kdress{fill:#e98d76}
+#dhugg .h{fill:#c0563a;transform-box:fill-box;transform-origin:center}
+.doodle.hugging #dboy,.doodle.hugging #dgirl{opacity:0}
+.doodle.hugging #dhugg{opacity:1}
+.doodle.hugging #dhugg .h{animation:beat 1s ease-in-out infinite}
+.doodle.hugging .dl:not(.dyr),.doodle.hugging .dh{opacity:0}
+.doodle .dl{transition:opacity .5s}
+.doodle .dyr{font-size:30px;fill:#c0563a}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
 .hug{text-align:center}
 .hug .hl{font:600 clamp(22px,2.4vw,26px)/1.25 Caveat,cursive;margin:0 0 16px}
 #hugbtn{width:104px;height:104px;border-radius:50%;border:0;background:#c0563a;color:#fffcf6;font-size:46px;line-height:1;box-shadow:0 14px 30px -14px #a9472c;touch-action:none;-webkit-user-select:none;user-select:none;position:relative;transition:transform .2s}
@@ -513,7 +522,10 @@ img{max-width:100%}
 #hugbtn.press{transform:scale(.94)}
 #hugbtn:focus-visible{outline:3px solid #1d2a33;outline-offset:6px}
 .hug .hc{font:600 15px "Instrument Sans",sans-serif;color:#34474f;margin:16px 0 0}
-.hug .hc b{font:400 30px/1 "Instrument Serif",serif;color:#c0563a;vertical-align:-4px}
+.hug .hc{min-height:3.4em}.hug .hc b{display:block;font:400 34px/1.1 "Instrument Serif",serif;color:#c0563a}
+.hug .hc span{display:block;margin-top:4px;font:600 22px/1.25 Caveat,cursive;color:#1d2a33}
+.hug .hn{font:600 13px "Instrument Sans",sans-serif;color:#4f6e72;margin:6px 0 0}
+#hugbtn.pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.12)}}
 @media(max-width:720px){.dwrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.doodle .d{stroke-dashoffset:0;animation:none!important}.doodle .dress{fill:#e98d76}.doodle .box{fill:#c0563a}.doodle .dh path,.doodle .spk{animation:none!important;opacity:1}}
 </style>
@@ -621,13 +633,28 @@ img{max-width:100%}
           <path class="spk" d="M222,104 l2,6 l6,2 l-6,2 l-2,6 l-2,-6 l-6,-2 l6,-2 Z"/>
         </g>
         <g class="dh"><path d="M196,64 c-8,-12 -24,-2 -12,10 l12,10 l12,-10 c12,-12 -4,-22 -12,-10Z"/><path d="M232,36 c-5,-8 -16,-1 -8,7 l8,7 l8,-7 c8,-8 -3,-15 -8,-7Z"/><path d="M168,40 c-4,-6 -12,-1 -6,5 l6,5 l6,-5 c6,-6 -2,-11 -6,-5Z"/></g>
-        <text class="dl" x="30" y="40">Class 10, 2014</text>
+        <text class="dl dyr" id="dyear" x="30" y="44">2014</text>
+        <g id="dhugg">
+          <path class="h" d="M231,22 c-9,-13 -27,-2 -13,11 l13,11 l13,-11 c14,-13 -4,-24 -13,-11Z"/>
+          <circle class="k face" cx="210" cy="74" r="19"/>
+          <path class="k" d="M193,68 C189,52 203,46 212,52 C218,44 232,50 228,62"/>
+          <path class="k" d="M199,74 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M213,74 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M209,74 l4,0"/>
+          <path class="k" d="M212,93 L216,180 M216,180 L202,226 L192,228 M216,180 L226,226 L236,228"/>
+          <circle class="k face" cx="252" cy="80" r="17"/>
+          <path class="k" d="M236,76 C230,62 242,54 250,60 C256,52 270,58 268,68 C276,72 272,86 268,90 M236,76 C232,86 236,96 240,100"/>
+          <path class="k" d="M247,80 l0,1 M258,80 l0,1 M248,89 C251,92 255,92 258,89"/>
+          <path class="k kdress" d="M250,98 C242,122 232,152 226,180 L280,180 C274,152 262,122 254,98 Z"/>
+          <path class="k" d="M244,180 L242,226 L232,228 M262,180 L264,226 L274,228"/>
+          <path class="k" d="M214,112 C232,104 252,108 266,122"/>
+          <path class="k" d="M252,114 C236,110 220,114 206,126"/>
+        </g>
         <text class="dl" x="104" y="258">me, asking</text><text class="dl" x="262" y="258">you, deciding</text>
       </svg>
       <div class="hug">
-        <p class="hl">My love language is touch. Since I cannot hold you today, press and hold the heart.</p>
-        <button id="hugbtn" aria-label="Press and hold to send a hug">&#9829;</button>
-        <p class="hc" id="hugc" aria-live="polite">Hugs I owe you: <b id="hugn">0</b></p>
+        <p class="hl">My love language is touch. Tap the heart once for every year, from 2014 to 2026.</p>
+        <button id="hugbtn" aria-label="Tap for the next year">&#9829;</button>
+        <p class="hc" id="hugc" aria-live="polite"><b id="hugy">2014</b><span id="hugt">I asked you in 10th.</span></p>
+        <p class="hn" id="hugn">1 of 13</p>
       </div>
     </div>
   </div>
@@ -865,23 +892,18 @@ img{max-width:100%}
     r.addEventListener('keydown',e=>{if(e.key==='ArrowRight')st(1);if(e.key==='ArrowLeft')st(-1)});})();
 
 
-  // doodle + hug
-  (()=>{const dd=document.querySelector('.doodle'), btn=document.getElementById('hugbtn'), hn=document.getElementById('hugn'), hc=document.getElementById('hugc');
+  // doodle + years
+  (()=>{const dd=document.querySelector('.doodle'), btn=document.getElementById('hugbtn'), hy=document.getElementById('hugy'), ht=document.getElementById('hugt'), hn=document.getElementById('hugn'), dy=document.getElementById('dyear'), bo=document.getElementById('dboy'), gi=document.getElementById('dgirl');
     if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){dd.classList.add('on');o.disconnect()}},{threshold:.3});o.observe(dd)}else dd.classList.add('on');
-    let n=0;try{n=+(localStorage.getItem('sw28hugs')||0)}catch(e){} hn.textContent=n;
-    let h=0,raf=0,down=false;
-    const set=v=>{h=Math.max(0,Math.min(1,v));btn.style.setProperty('--h',h)};
-    const done=()=>{n++;try{localStorage.setItem('sw28hugs',n)}catch(e){}hn.textContent=n;dd.classList.add('hugging');
-      hc.innerHTML=`Hug saved. Hugs I owe you: <b>${n}</b>`;
-      try{confetti()}catch(e){}
-      setTimeout(()=>dd.classList.remove('hugging'),2200);set(0);down=false};
-    const loop=()=>{set(h+(down?.022:-.05));if(h>=1){done();return}if(down||h>0)raf=requestAnimationFrame(loop)};
-    const start=e=>{e.preventDefault();down=true;btn.classList.add('press');if(reduce){done();return}cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)};
-    const stop=()=>{down=false;btn.classList.remove('press')};
-    btn.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
-    btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')start(e)});btn.addEventListener('keyup',stop);
+    const Y=[[2014,"I asked you in 10th."],[2015,"Still waiting."],[2016,"Still waiting. Still sure."],[2017,"Almost there."],[2018,"You said yes."],[2019,"A little closer."],[2020,"COVID. All I cared about was you being safe."],[2021,"A little closer."],[2022,"A little closer."],[2023,"Your 25th. The booklet."],[2024,"Your 26th. The magazine."],[2025,"A little closer."],[2026,"Your 28th. Come here."]];
+    let i=0;
+    const show=()=>{const [y,t]=Y[i];hy.textContent=y;ht.textContent=t;dy.textContent=y;hn.textContent=(i+1)+' of 13';
+      const f=i/12;bo.style.transform='translateX('+(f*44)+'px)';gi.style.transform='translateX('+(-f*34)+'px)';
+      if(i===12){dd.classList.add('hugging');hn.textContent='12 years, and still getting closer. Tap to start again.';btn.setAttribute('aria-label','Start again');try{confetti()}catch(e){}}
+      else{dd.classList.remove('hugging');btn.setAttribute('aria-label','Tap for the next year')}};
+    btn.addEventListener('click',()=>{i=(i>=12)?0:i+1;btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');show()});
+    show();
   })();
-
   // confetti
   const cv=document.getElementById('fx'), cx=cv.getContext('2d');
   function confetti(){
